@@ -244,6 +244,104 @@ h1 {
   color: #e7ecf3;
 }
 
+.experience-list {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-list li + li {
+  margin-top: 1.75rem;
+}
+
+.experience-list__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e7ecf3;
+}
+
+.about-photo {
+  margin: 2rem 0 0;
+  display: flex;
+  justify-content: center;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid #243044;
+}
+
+.project-date {
+  margin: 0 0 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #7b9cff;
+}
+
+.project-skills {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #3d5a9e;
+  background: #151d2b;
+  box-shadow: 0 0 0 1px #243044 inset;
+}
+
+.project-skills__heading {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7b9cff;
+}
+
+.project-skills__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #e7ecf3;
+}
+
+.project-skills__list li + li {
+  margin-top: 0.35rem;
+}
+
+.project-details {
+  min-height: 0;
+}
+
+.project-details p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: #c5cedd;
+}
+
+.project-details p + p {
+  margin-top: 1rem;
+}
+
+.project-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b7789;
+}
+
 .project-back {
   margin: 2rem 0 0;
   font-size: 0.9375rem;

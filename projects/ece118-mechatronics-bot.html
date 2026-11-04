@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ECE118 Mechatronics Bot · Jordan Nguyen</title>
     <link rel="stylesheet" href="../styles.css" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <header class="site-header">
@@ -14,21 +15,61 @@
           <li><a href="../index.html">Home</a></li>
           <li><a href="../projects.html">Projects</a></li>
           <li><a href="../experiences.html">Experiences</a></li>
-          <li><a href="../about.html">About Me</a></li>
           <li><a href="../resume.html">Resume</a></li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/jordannguyen510"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+          </li>
+          <li><a href="../about.html">About Me</a></li>
         </ul>
       </nav>
     </header>
     <main class="page">
       <p class="eyebrow">Project</p>
       <h1>ECE118 Mechatronics Bot</h1>
-      <p class="lead">Project details will go here soon.</p>
+      <p class="project-date">May 2026 - June 2026</p>
+      <aside class="project-skills" aria-labelledby="ece118-skills-heading">
+        <h2 id="ece118-skills-heading" class="project-skills__heading">
+          Quick Skill Overview
+        </h2>
+        <ul class="project-skills__list">
+          <li>
+            Fast prototyping with 3d printers and laser cutters, Onshape
+          </li>
+          <li>Analog filter design, breadboard prototyping, soldering</li>
+          <li>Embedded Programming in C, state machines</li>
+        </ul>
+      </aside>
+      <div class="project-details">
+        <p>
+          I designed and built a robot alongside two other peers in ECE 118:
+          Intro to Mechatronics. I was our team's electrical lead, and I was
+          primarily responsible for designing, prototyping, and soldering our
+          team's beacon detector.
+        </p>
+        <p>
+          For some context, we were tasked with creating an autonomous robot
+          that navigates a playing field while avoiding obstacles. Once the bot
+          reaches the end, it sweeps around the field to detect the opposing
+          bot and shoots ping pong balls at them. Each bot is equipped with a 2
+          kHz beacon and obstacles are equipped with 1.5 kHz and 2.5 kHz off
+          frequencies.
+        </p>
+        <p>
+          In this project, the beacon detector is a circuit that amplifies 2
+          kHz signals and attenuates everything else.
+        </p>
+      </div>
       <p class="project-back">
         <a href="../projects.html">← Back to projects</a>
       </p>
     </main>
     <footer class="site-footer">
-      <p>I used ai to create this website.</p>
+      <p>This website was created with the help of AI.</p>
     </footer>
   </body>
 </html>

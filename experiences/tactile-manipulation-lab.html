@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tactile Manipulation Lab · Jordan Nguyen</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__brand" href="../index.html">Jordan Nguyen</a>
+        <ul class="site-nav__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html">Projects</a></li>
+          <li><a href="../experiences.html" aria-current="page">Experiences</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/jordannguyen510"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+          </li>
+          <li><a href="../about.html">About Me</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="page">
+      <p class="eyebrow">Experience</p>
+      <h1>Tactile Manipulation Lab</h1>
+      <dl class="experience-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Undergraduate research assistant</dd>
+        </div>
+        <div>
+          <dt>Date</dt>
+          <dd>January 2025 - Present</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Baskin Engineering, UC Santa Cruz</dd>
+        </div>
+      </dl>
+      <aside class="project-skills" aria-labelledby="tml-skills-heading">
+        <h2 id="tml-skills-heading" class="project-skills__heading">
+          Quick Skills
+        </h2>
+        <ul class="project-skills__list">
+          <li>Sensor Calibration and Fabrication</li>
+          <li>
+            Tools: (3d printers, Glowforge laser cutter, Anycubic resin
+            printers)
+          </li>
+          <li>Fabrication: (Soldering, silicone casting, pcb bonding)</li>
+          <li>Software: (Bambu Studios, Python)</li>
+        </ul>
+      </aside>
+      <div class="project-details">
+        <p>
+          The Tactile Manipulation Lab is a robotics research lab at UCSC that
+          focuses on tactile sensing, dextrous manipulation, and learning based
+          controls. My research at TML is centered around sensor fabrication
+          and robustness, particularly CoinFT.
+        </p>
+        <p>
+          CoinFT is a capacitive 6-axis force/torque sensor created by
+          principal investigator Professor Tae Myung Huh and his colleagues. It
+          is composed of two coin sized PCBs bonded by an array of cylindrical
+          silicon pillars. Because of the nature of how it’s fabricated,
+          CoinFT is susceptible to delamination, i.e. when the two layers are
+          ripped apart. My main research focus in this lab is to design a case
+          that prevents delamination but also doesn’t affect the sensing
+          capabilities.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/coinft-paper-figure.png"
+            alt="Figure from the CoinFT research paper showing the sensor next to a quarter, an exploded view of its layers, and the layer stackup"
+          />
+          <figcaption>Image of CoinFT from the research paper</figcaption>
+        </figure>
+
+        <h2 class="content-heading">Stringed case</h2>
+        <p>
+          My thought process was that a case enclosing the sensor would prevent
+          the two PCBs from shifting or ripping apart, so my first idea was to
+          create a case that is connected together via string. The two sides of
+          the case would be tied down by string and therefore secure the
+          sensor. I used Onshape to design the case around CoinFT, then I added
+          holes to thread the string into.
+        </p>
+        <div class="content-figure-row">
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/stringed-case-cad-1.png"
+              alt="CAD view of the stringed case, sense side"
+            />
+          </figure>
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/stringed-case-cad-2.png"
+              alt="CAD view of the stringed case, opposite side"
+            />
+          </figure>
+        </div>
+        <p class="content-caption">CAD view of the stringed case</p>
+        <div class="content-figure-row">
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/stringed-case-photo-1.jpg"
+              alt="Printed stringed case tied with string and held by tape tabs on a table"
+            />
+          </figure>
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/stringed-case-photo-2.jpg"
+              alt="Stringed case with the CoinFT sensor inside and loose string ends"
+            />
+          </figure>
+        </div>
+        <p class="content-caption">Stringed case with the sensor inside</p>
+        <p>
+          Then, I used Bambu Studio to print out the case. This design didn’t
+          work well because it was really tedious threading the string into the
+          small hole on the case. Because of that, I scrapped the idea and
+          moved on to another one.
+        </p>
+
+        <h2 class="content-heading">Hinged case</h2>
+        <p>
+          My next idea was to create a case that was connected by hinges, and I
+          worked on this with a partner. The case would be split into two
+          halves so I can slide it over the sensor. We printed this out in TPU
+          so that the hinges would allow for some flex but resist any shear and
+          pulling forces.
+        </p>
+        <div class="content-figure-row">
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/hinged-case-front.png"
+              alt="CAD front view of the hinged case over the CoinFT PCB"
+            />
+          </figure>
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/hinged-case-side.png"
+              alt="CAD bottom view of the hinged case showing the hinge wrapping around the sensor"
+            />
+          </figure>
+        </div>
+        <p class="content-caption">Front and bottom view of the hinged case</p>
+        <p>
+          This design turned out a lot better than the stringed version. It’s
+          easier to install and it feels sturdier. I had to tweak the print
+          orientation and settings quite a lot to achieve a clean print.
+        </p>
+        <div class="content-figure-row">
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/hinged-case-on-coinft-1.jpg"
+              alt="Blue hinged case on CoinFT held in a hand, front view"
+            />
+          </figure>
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/CoinFT/hinged-case-on-coinft-2.jpg"
+              alt="Blue hinged case on CoinFT held in a hand, back view"
+            />
+          </figure>
+        </div>
+        <p class="content-caption">The hinged case on CoinFT</p>
+
+        <h2 class="content-heading">Calibration</h2>
+        <p>
+          Once we got the hinged case to fit on CoinFT, we proceeded to
+          calibrate the sensor. We wanted to see if the case affects the
+          sensing capabilities of CoinFT. Following the research paper, we
+          attached CoinFT to an ATI Gamma F/T sensor using a custom 3d printed
+          mount I made a while back. The ATI is then connected to a LabJack T7
+          DAQ which connects to my laptop along with the CoinFT connected to a
+          KitProg V2 for USB serial communication.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/calibration-setup-ati.jpg"
+            alt="CoinFT mounted on the ATI Gamma sensor next to a laptop running the capture scripts"
+          />
+          <figcaption>
+            The CoinFT mounted to the ATI Gamma sensor connected to my laptop
+          </figcaption>
+        </figure>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/labjack-t7.jpg"
+            alt="LabJack T7 DAQ wired to the ATI Gamma interface box"
+          />
+          <figcaption>
+            The LabJack T7 connected to the ATI Gamma used for data acquisition
+          </figcaption>
+        </figure>
+        <p>
+          Once we had our calibration setup ready, we captured eight episodes
+          to train the CoinFT model. Using existing python files, we captured
+          CoinFT and ATI data simultaneously to map CoinFT’s capacitance
+          signals directly to the ATI’s force and torque readings. We applied
+          forces in 6 axis (Fx, Fy, Fz, Mx, My, Mz) to simulate different loads
+          on the sensor. We kept the force range from 0-15N in the normal
+          direction and 0-5N in the shear direction.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/episode-plot.png"
+            alt="Six plots of force and torque over sample count comparing the calibrated CoinFT to the ATI reference"
+          />
+          <figcaption>
+            A plot of an episode we captured. The blue line is the force
+            reading for the ATI Gamma reference sensor. The red line is an
+            estimated least squares fit for the CoinFT based off of the data
+            collected.
+          </figcaption>
+        </figure>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/capacitive-output.png"
+            alt="Line plot of raw capacitive sensor output across twelve channels over sample count"
+          />
+          <figcaption>
+            The resulting capacitive sensor output corresponding to the forces
+            we applied to CoinFT
+          </figcaption>
+        </figure>
+        <p>
+          After capturing enough episodes, we used python scripts to process
+          the data, and trained a CoinFT calibration model using a Multi Layer
+          Perceptron (MLP). I’m not entirely sure how this works, I just ran
+          the scripts to calibrate the sensor.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/calibration-good-fit.png"
+            alt="Six plots showing the calibrated model prediction overlapping the true ATI reference on every axis"
+          />
+          <figcaption>
+            The final fitting of the data with the reference ATI Gamma sensor.
+            It fits pretty well! There is practically 100% overlap with the
+            calibrated model and the reference sensor.
+          </figcaption>
+        </figure>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/CoinFT/calibration-poor-fit.png"
+            alt="Six plots where the predicted red signal does not match the true blue reference well"
+          />
+          <figcaption>
+            A poorly calibrated CoinFT sensor. You can see that the red
+            calibrated sensor doesn’t match up with the reference sensor very
+            well. The cause for the poor calibration was that we used a CoinFT
+            with a particularly stiffer silicon than usual, which results in
+            less sensitivity.
+          </figcaption>
+        </figure>
+        <p>
+          By properly calibrating CoinFT with the hinged cased on, we proved
+          that the sensing capabilities aren’t hindered by this case. Next,
+          we’ll test if the case makes a difference in robustness or not, by
+          performing an experiment where we find the force needed to pull apart
+          a sensor without the case and with the case.
+        </p>
+        <p>
+          Link to the CoinFT page, where I used some figures and accessed the
+          research paper:
+          <a
+            href="https://coin-ft.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >https://coin-ft.github.io/</a
+          >
+        </p>
+      </div>
+      <p class="project-back">
+        <a href="../experiences.html">← Back to experiences</a>
+      </p>
+    </main>
+    <footer class="site-footer">
+      <p>This website was created with the help of AI.</p>
+    </footer>
+  </body>
+</html>

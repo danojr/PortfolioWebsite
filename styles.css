@@ -262,6 +262,17 @@ h1 {
   color: #e7ecf3;
 }
 
+.about-text p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #a8b3c4;
+}
+
+.about-text p + p {
+  margin-top: 1.25rem;
+}
+
 .about-photo {
   margin: 2rem 0 0;
   display: flex;
@@ -327,6 +338,89 @@ h1 {
 
 .project-details p + p {
   margin-top: 1rem;
+}
+
+.experience-meta {
+  margin: 0 0 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.experience-meta div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.experience-meta dt {
+  min-width: 5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7b9cff;
+}
+
+.experience-meta dd {
+  margin: 0;
+  color: #e7ecf3;
+}
+
+.content-heading {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #e7ecf3;
+}
+
+.project-details a {
+  color: #7b9cff;
+  overflow-wrap: anywhere;
+}
+
+.content-figure {
+  margin: 1.5rem 0;
+}
+
+.content-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid #243044;
+  background: #fff;
+}
+
+.content-figure figcaption,
+.content-caption {
+  margin: 0.625rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: #8a96a8;
+}
+
+.content-figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  align-items: start;
+}
+
+.content-figure-row .content-figure {
+  margin: 0;
+}
+
+.content-figure-row + .content-caption {
+  margin: 0.625rem 0 1.5rem;
+}
+
+@media (max-width: 40rem) {
+  .content-figure-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card__placeholder {

@@ -34,36 +34,296 @@
       <p class="project-date">May 2026 - June 2026</p>
       <aside class="project-skills" aria-labelledby="ece118-skills-heading">
         <h2 id="ece118-skills-heading" class="project-skills__heading">
-          Quick Skill Overview
+          Project Takeaways
         </h2>
         <ul class="project-skills__list">
+          <li>Designing to account for realistic parameters</li>
           <li>
-            Fast prototyping with 3d printers and laser cutters, Onshape
+            Fast prototyping with 3d printers and laser cutters,
+            <strong>Onshape</strong>
           </li>
-          <li>Analog filter design, breadboard prototyping, soldering</li>
-          <li>Embedded Programming in C, state machines</li>
+          <li>
+            Analog filter design, breadboard prototyping,
+            <strong>soldering</strong>
+          </li>
+          <li>Embedded Programming in <strong>C</strong>, state machines</li>
         </ul>
       </aside>
       <div class="project-details">
         <p>
-          I designed and built a robot alongside two other peers in ECE 118:
-          Intro to Mechatronics. I was our team's electrical lead, and I was
-          primarily responsible for designing, prototyping, and soldering our
-          team's beacon detector.
+          I designed and built a robot with two other people in just four
+          weeks! This was for ECE118 - Intro to Mechatronics, an elective class
+          that I have to take here at UCSC. I was the Electrical lead, so I was
+          directly responsible for creating the beacon detector. I do want to
+          say though, we all equally contributed to the design, fabrication,
+          and integration of the robot.
         </p>
         <p>
-          For some context, we were tasked with creating an autonomous robot
-          that navigates a playing field while avoiding obstacles. Once the bot
-          reaches the end, it sweeps around the field to detect the opposing
-          bot and shoots ping pong balls at them. Each bot is equipped with a 2
-          kHz beacon and obstacles are equipped with 1.5 kHz and 2.5 kHz off
-          frequencies.
+          Before I dive into what I accomplished in this project, I’ll provide
+          some background information on this project. The final project for
+          this class was basically an obstacle course competition for our
+          robot. The premise of the game was to navigate down the field
+          avoiding obstacles and then turning around to shoot your opponent
+          with ping pong balls once you reach the end. This was also all
+          operated autonomously. The obstacles and your opponent carry a
+          beacon; Your opponent has a beacon that emits a 2kHz signal while the
+          obstacles have beacons emitting 1.5 &amp; 2kHz signals. Ideally, you
+          wanted to navigate down the course filtering out everything but the
+          2kHz signal. And that's what my primary role was, to design an analog
+          filter that only passes 2kHz!
         </p>
-        <h2 class="content-heading">Beacon Detector</h2>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/ECE118/game-day.jpg"
+            alt="Our team's bot on the competition field next to obstacles, with spectators watching"
+          />
+          <figcaption>
+            Game day: Our team’s bot up against an opponent. You can see the
+            obstacles on the field and the endzone.
+          </figcaption>
+        </figure>
+
+        <h2 class="content-heading">Filter Design</h2>
         <p>
-          In this project, the beacon detector is a circuit that amplifies 2
-          kHz signals while attenuating everything else.
+          I used Analog Filter Wizard from Analog Devices to design my filter,
+          and I was dead-set on designing the best, most selective filter. To
+          accomplish the task, I designed a 6th order Chebyshev bandpass
+          filter. There is a gain of 20 dB at the passband and it is 90Hz wide
+          and centered at 2kHz. The magnitude at 1.5kHz and 2.5kHz is around
+          -35 dB.
         </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/ECE118/filter-magnitude-response.png"
+            alt="Magnitude response plot of the 6th order Chebyshev bandpass filter centered at 2 kHz with 20 dB gain"
+          />
+          <figcaption>The magnitude response of my filter.</figcaption>
+        </figure>
+        <p>
+          Once I was satisfied with the attenuation, I also played around with
+          the resistor and capacitor sizing. I tweaked the values of the
+          resistors and capacitors to match the standard E24 series as closely
+          as possible.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/ECE118/filter-schematic.png"
+            alt="Circuit schematic of the three-stage multiple feedback bandpass filter using AD8657 op amps"
+          />
+          <figcaption>Circuit schematic for the filter</figcaption>
+        </figure>
+        <p>
+          Now that I had the filter done, I added the rest of the components to
+          finish the beacon detector.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/ECE118/beacon-detector-block-diagram.png"
+            alt="Block diagram of the beacon detector: transresistive stage, three filter stages with two non inverting amplifiers, peak detector, comparator, digital output"
+          />
+          <figcaption>Layout of my beacon detector.</figcaption>
+        </figure>
+        <p>
+          First, I had a transresistive stage to convert the incoming IR light
+          from the beacon. A LTR 301 phototransistor feeds into an op amp so
+          that the input current results in a proportional output voltage.
+          Then, it goes through the filter and several non inverting amplifiers
+          to boost the signal. After that, the signal goes into a peak
+          detector, to convert the oscillating waveform into a steady DC value.
+          Finally, it goes into a comparator with hysteresis to turn on a
+          digital output.
+        </p>
+        <p>
+          Once I finished designing the detector circuit, I translated it on a
+          breadboard and tested the circuit. I meticulously combed through
+          resistors and capacitors and measured them with a multimeter to find
+          the components with the most accurate value. Then, I built each stage
+          and checked the circuit step by step before I moved on to the next
+          stage. To test my filter, I used a waveform generator and
+          oscilloscope to probe around and check the voltage values. After
+          that, I used actual beacons to see if the detector can detect the
+          2kHz signals. And it worked! It was able to reliably detect 2khz
+          signals from about 15 feet away.
+        </p>
+        <p>
+          Once I verified that the filter worked, I converted that to a
+          perfboard. I drew out every single component onto an empty perfboard.
+          Because of this, soldering was a breeze because I already thought
+          about the layout of every single component.
+        </p>
+        <figure class="content-figure">
+          <img
+            src="../assets/Images/ECE118/beacon-detector-schematic.jpg"
+            alt="Hand-drawn schematic of the entire beacon detector in a notebook"
+          />
+          <figcaption>
+            The schematic for the entire beacon detector. Sorry for the bad
+            quality!
+          </figcaption>
+        </figure>
+        <figure class="content-figure content-figure--portrait">
+          <img
+            src="../assets/Images/ECE118/perfboard-layout.jpg"
+            alt="Color-coded drawing of the beacon detector components and wires laid out on a perfboard"
+          />
+          <figcaption>
+            My drawing of the beacon detector circuit laid out on a perfboard.
+          </figcaption>
+        </figure>
+        <div class="content-figure-row">
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/ECE118/beacon-detector-front.jpg"
+              alt="Front of the beacon detector soldered onto a perfboard, held in a hand"
+            />
+          </figure>
+          <figure class="content-figure">
+            <img
+              src="../assets/Images/ECE118/beacon-detector-back.jpg"
+              alt="Back of the beacon detector perfboard showing solder joints and wiring"
+            />
+          </figure>
+        </div>
+        <p class="content-caption">
+          The front and back of my beacon detector soldered onto a perfboard.
+        </p>
+        <figure class="content-figure content-figure--portrait">
+          <img
+            src="../assets/Images/ECE118/detector-vs-obstacle.jpg"
+            alt="Beacon detector in an enclosure held up against a wooden obstacle with a beacon"
+          />
+          <figcaption>
+            My beacon detector up against an obstacle. My detector wouldn’t
+            detect it unless it was physically right in front of the obstacle.
+          </figcaption>
+        </figure>
+        <p>
+          While I learned a lot about filter design, I also learned a valuable
+          practical lesson: <strong>to be realistic with my design</strong> . Remember how I
+          designed my filter to be super selective because I wanted the best
+          attenuation possible? That actually didn’t end up working very well
+          because the beacons in real life weren’t exactly 2kHz. The beacon's
+          actual frequencies drifted because people kept them on for long
+          periods of time. Instead of a perfect 2kHz signal, the frequencies
+          would be around 2.08kHz, or even as bad as 2.15kHz. I didn’t account
+          for the fact that real life conditions aren’t always perfect so my
+          filter actually attenuated most of the target signal. At this point
+          into the quarter, it would take too much time to redesign a new
+          filter, so I ended up adding a cone to the IR detector to help funnel
+          in the signal.
+        </p>
+
+        <h2 class="content-heading">Geneva Wheel</h2>
+        <p>
+          Another thing that I primarily contributed to was the development of
+          the ball dispensing mechanism - The Geneva Wheel. When we were
+          brainstorming ball dispensing ideas, the way a gumball machine works
+          came into my mind. For a gumball machine, you insert a quarter, turn
+          the knob, and then a singular gumball comes out. When the gumballs
+          run low, you can see the indexing mechanism at the base of the
+          machine. We decided on this idea because we wanted a reliable
+          dispensing mechanism for our ping pong ball hopper.
+        </p>
+        <figure class="content-figure content-figure--portrait">
+          <img
+            src="../assets/Images/ECE118/geneva-wheel-sketches.jpg"
+            alt="Hand-drawn top and side view sketches of the gumball-style ball feeding mechanism"
+          />
+          <figcaption>
+            Initial sketches of the geneva wheel mechanism.
+          </figcaption>
+        </figure>
+        <p>
+          My partner modeled the wheel on Onshape and we used a laser cutter to
+          cut it out in wood. The design of our geneva wheel was simple - we
+          had a spinning disc on top of a plate. The bottom plate has one hole
+          for the ball to dispense into, and the spinning disc had four holes
+          for the balls to sit in. The disc would rotate over the lower plate
+          so that the balls line up and eventually drop down into the hole. To
+          control the plate, we had circular nubs on the disc that activated a
+          limit switch. Each time the disc rotated over the dispensing hole,
+          the nub on the disc activated the limit switch, letting us know when
+          to start and stop the rotation.
+        </p>
+        <figure class="content-figure">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/CVo6VifeGfw"
+              title="Demonstration of Geneva Wheel V1"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <figcaption>Demonstration of Geneva Wheel V1</figcaption>
+        </figure>
+        <p>
+          I attached a motor underneath the geneva wheel and used the DRV8871
+          motor driver breakout board from Adafruit to control it. The motor
+          driver was powered from a bench power supply. To control the driver
+          and read the limit switch, I used an ESP32 to read the digital values
+          from the switch and send PWM signals to the driver. Our robot's
+          platform is actually based on the PIC32 from Microchip via the Uno32
+          board, but I used an external ESP32 to test out the geneva wheel.
+          This allowed me to easily prototype the mechanism without potentially
+          messing up our robot. Also, I was able to program the ESP32 in C
+          using Arduino IDE. I wrote the basic functions in Arduino IDE and
+          handed it off to my partner who rewrote it in MPLabX for the PIC32.
+          Since they’re both in C, my partner had the essential framework down
+          already.
+        </p>
+        <p>
+          Version one of the geneva wheel worked pretty well, but there was
+          room for improvement. Currently, the motor was programmed to stop
+          spinning when the switch was detected. However, motors don’t just
+          immediately stop spinning, so there was a variance for where the
+          wheel would end up after each cycle. Sometimes, this could lead to
+          the switch arm stopping right at the bump, jamming the system. To
+          combat this, I programmed it so that the wheel would reverse after
+          each cycle. That way, we can revert the wheel back to a set position
+          so that we can standardize this process. This worked well, but now
+          sometimes the wheel would reverse back a whole slot. To fix this, I
+          added a solid edge to the bump, so that it can freely spin in the
+          clockwise direction, but not in the counter clockwise direction.
+          Basically like a ratchet system.
+        </p>
+        <figure class="content-figure">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/vxHvqEfkGaw"
+              title="Geneva Wheel ball dispensing mechanism with the ratchet like nubs"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <figcaption>
+            Geneva Wheel ball dispensing mechanism with the ratchet like nubs.
+          </figcaption>
+        </figure>
+        <p>
+          The new and improved version was working great after that change! We
+          would encounter jams occasionally so we added an anti-stall feature
+          in our program. We set up an interrupt handler that would go off
+          every two seconds and every switch event raised a flag. If a flag
+          wasn’t raised when the interrupt occurred, we knew that the switch
+          wasn’t triggered and therefore a jam happened. Once this happens, we
+          restart the wheel by reversing it for a second or two.
+        </p>
+        <figure class="content-figure">
+          <div class="video-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/19UN1tOiEYM"
+              title="Geneva Wheel anti-stall demonstration"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </figure>
       </div>
       <p class="project-back">
         <a href="../projects.html">← Back to projects</a>
